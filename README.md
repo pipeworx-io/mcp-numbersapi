@@ -1,31 +1,58 @@
-# @pipeworx/mcp-numbersapi
+# mcp-numbersapi
 
-MCP server for number trivia, date facts, and math facts via [NumbersAPI](http://numbersapi.com/). Free, no authentication required.
+NumbersAPI MCP — wraps numbersapi.com (free, no auth)
+
+Part of [Pipeworx](https://pipeworx.io) — an MCP gateway connecting AI agents to 250+ live data sources.
 
 ## Tools
 
 | Tool | Description |
 |------|-------------|
-| `number_fact` | Get an interesting trivia fact about a specific number |
-| `date_fact` | Get a fact about a specific calendar date (month/day) |
-| `math_fact` | Get a mathematical fact about a specific number |
-| `random_fact` | Get a trivia fact about a randomly chosen number |
+| `number_fact` | Get trivia facts about a specific number (e.g., 42, 1729). Returns the fact text and number. |
+| `date_fact` | Get historical facts about a calendar date (e.g., "3/14" for March 14). Returns the fact and date. |
+| `math_fact` | Get mathematical properties about a number (e.g., 16, 256)—prime factors, sequences, mathematical significance. Returns math-focused trivia. |
+| `random_fact` | Get a random trivia fact about a number. Returns the fact and the randomly chosen number. Use when you want surprising facts without specifying one. |
 
-## Quickstart via Pipeworx Gateway
+## Quick Start
 
-```bash
-curl -X POST https://gateway.pipeworx.io/mcp \
-  -H "Content-Type: application/json" \
-  -d '{
-    "jsonrpc": "2.0",
-    "method": "tools/call",
-    "params": {
-      "name": "numbersapi__number_fact",
-      "arguments": { "number": 42 }
-    },
-    "id": 1
-  }'
+Add to your MCP client (Claude Desktop, Cursor, Windsurf, etc.):
+
+```json
+{
+  "mcpServers": {
+    "numbersapi": {
+      "url": "https://gateway.pipeworx.io/numbersapi/mcp"
+    }
+  }
+}
 ```
+
+Or connect to the full Pipeworx gateway for access to all 250+ data sources:
+
+```json
+{
+  "mcpServers": {
+    "pipeworx": {
+      "url": "https://gateway.pipeworx.io/mcp"
+    }
+  }
+}
+```
+
+## Using with ask_pipeworx
+
+Instead of calling tools directly, you can ask questions in plain English:
+
+```
+ask_pipeworx({ question: "your question about Numbersapi data" })
+```
+
+The gateway picks the right tool and fills the arguments automatically.
+
+## More
+
+- [All tools and guides](https://github.com/pipeworx-io/examples)
+- [pipeworx.io](https://pipeworx.io)
 
 ## License
 
